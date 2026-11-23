@@ -34,6 +34,6 @@ Without DevKit, these calls only write the object's name to Visual Studio's Outp
 
 ## Clearing
 
-Drawings are cleared before each run from DevKit while **Чистить виды** (clear views) is ticked in the console header, and by the clear-views button next to it. Untick it to keep drawings between runs and compare: the next run continues with the next colours.
+Drawings are cleared before each run from DevKit while **Clear views** is ticked in the console header, and by the clear-views button next to it. Untick it to keep drawings between runs and compare: the next run continues with the next colours.
 
-The **Примеры** (Samples) menu has a ready example.
+The **Examples** menu has a ready example.

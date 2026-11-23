@@ -10,7 +10,7 @@
 
 ## Commands
 
-<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-commands.png" width="580" alt="Вкладка Commands" />
+<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/ru/dll-runner-commands.png" width="580" alt="Вкладка Commands" />
 
 Добавьте собранную DLL, и в списке появятся её `IExternalCommand`, сгруппированные по пространствам имён. Двойной щелчок или F5 запускает команду.
 
@@ -24,7 +24,7 @@
 
 ## Applications
 
-<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-apps.png" width="580" alt="Вкладка Applications" />
+<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/ru/dll-runner-apps.png" width="580" alt="Вкладка Applications" />
 
 Здесь видно, как будет выглядеть лента вашей надстройки после правок, без перезапуска Revit.
 
@@ -36,7 +36,7 @@ DLL может называться иначе, чем установленна�
 
 ## Startup
 
-<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-startup.png" width="580" alt="Вкладка Startup" />
+<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/ru/dll-runner-startup.png" width="580" alt="Вкладка Startup" />
 
 Все `.addin` текущей версии Revit: ваши из `%AppData%\Autodesk\Revit\Addins\<год>` и общие для всех пользователей из `%ProgramData%\Autodesk\Revit\Addins\<год>`.
 
@@ -46,7 +46,7 @@ DLL может называться иначе, чем установленна�
 
 ## Assemblies
 
-<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-assemblies.png" width="580" alt="Вкладка Assemblies" />
+<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/ru/dll-runner-assemblies.png" width="580" alt="Вкладка Assemblies" />
 
 Все сборки, загруженные в Revit, с номером и путём. Номер — место сборки в `AppDomain`, примерно порядок загрузки. Справа видно, чья она: надстройки (по папке), Revit, .NET, GAC или DevKit. Скрипты и команды из DLL, которые DevKit загрузил из байтов, отмечены «в памяти».
 
@@ -56,7 +56,7 @@ DLL может называться иначе, чем установленна�
 
 ## Dependencies
 
-<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-dependencies.png" width="580" alt="Вкладка Dependencies" />
+<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/ru/dll-runner-dependencies.png" width="580" alt="Вкладка Dependencies" />
 
 Все надстройки живут в одном процессе Revit, и DLL, которую две из них везут в разных версиях, может сломать одну из них. Эта вкладка находит такие DLL и показывает, какие из них действительно мешают.
 

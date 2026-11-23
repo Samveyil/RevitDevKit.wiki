@@ -1,6 +1,6 @@
 [English](Drawing-Geometry) · **Русский**
 
-![Show рисует тело, рамку, линию и точку поверх стены](https://github.com/Samveyil/RevitDevKit/raw/master/assets/show-geometry.png)
+![Show рисует тело, рамку, линию и точку поверх стены](https://github.com/Samveyil/RevitDevKit/raw/master/assets/ru/show-geometry.png)
 
 Проверить геометрию глазами проще, чем читать координаты. DevKit рисует её поверх модели временной графикой Revit: в документ ничего не попадает и отменять нечего.
 

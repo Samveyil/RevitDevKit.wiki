@@ -28,9 +28,9 @@ The bug button or Ctrl+F5 attaches the Visual Studio that has your add-in's solu
 
 See how your add-in's ribbon looks after changes, without restarting Revit.
 
-Install the add-in as usual through its `.addin`, then add the DLL from your build folder here. After a rebuild press **Обновить** (refresh): button texts, tooltips, icons and `ShowText` update. New buttons and panels appear, removed ones disappear, and a button that became a pulldown is swapped in place. Panels your add-in builds itself through AdWindows, on the Modify tab for instance, are updated in place too.
+Install the add-in as usual through its `.addin`, then add the DLL from your build folder here. After a rebuild press **Refresh**: button texts, tooltips, icons and `ShowText` update. New buttons and panels appear, removed ones disappear, and a button that became a pulldown is swapped in place. Panels your add-in builds itself through AdWindows, on the Modify tab for instance, are updated in place too.
 
-Old buttons keep running the version Revit loaded at startup, new ones run the fresh build. After a restart the ribbon is again what the `.addin` creates, and **Вернуть как было** (restore) brings it back without a restart.
+Old buttons keep running the version Revit loaded at startup, new ones run the fresh build. After a restart the ribbon is again what the `.addin` creates, and **Restore as it was** brings it back without a restart.
 
 The DLL can have another name than the installed one, say `Dbg_MyAddin.dll` next to `MyAddin.dll`. Each loads its own XAML. Libraries that didn't change, MaterialDesign for example, are loaded once and shared, so styles work in both.
 
@@ -48,9 +48,9 @@ Each row shows what's in the file and which DLL it points to. Problems are in re
 
 <img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-assemblies.png" width="580" alt="Assemblies tab" />
 
-Every assembly loaded into Revit, with its number and path. The number is its place in the `AppDomain`, roughly the load order. The right column says whose it is: an add-in's (by folder), Revit's, .NET, GAC or DevKit's. Scripts and DLL commands DevKit loaded from bytes are marked **в памяти** (in memory).
+Every assembly loaded into Revit, with its number and path. The number is its place in the `AppDomain`, roughly the load order. The right column says whose it is: an add-in's (by folder), Revit's, .NET, GAC or DevKit's. Scripts and DLL commands DevKit loaded from bytes are marked **in memory**.
 
-Assemblies loaded more than once under the same name are orange, and the tooltip lists every copy. **Скрыть системные** (hide system) leaves only add-ins and their DLLs. F5 reloads the list.
+Assemblies loaded more than once under the same name are orange, and the tooltip lists every copy. **Hide system** leaves only add-ins and their DLLs. F5 reloads the list.
 
 The report button saves the list as a markdown table to `%TEMP%\RevitDevKit\Reports`.
 
@@ -62,7 +62,7 @@ All add-ins share one Revit process, and a DLL two of them ship in different ver
 
 - **Red**: an add-in gets an older version than it was built against and may fail. This happens with unsigned DLLs, where the first copy loaded wins, and with DLLs that `Revit.exe.config` redirects down to Revit's version. Unsigned DLLs in different versions are always listed, orange while nobody gets an older one: which copy loads first depends on load order, and that can change.
 - **Orange**: an add-in gets a newer version, another file of the same version, or a newer version Revit redirects it to. One copy is shared, usually harmless.
-- Untick **Только конфликты** (conflicts only) to also see signed DLLs in different versions. .NET loads those side by side, so they don't clash.
-- DLLs that differ only between Revit and Autodesk add-ins aren't counted, as you can't change them anyway. They're under **Только Revit и Autodesk** (Revit and Autodesk only).
+- Untick **Conflicts only** to also see signed DLLs in different versions. .NET loads those side by side, so they don't clash.
+- DLLs that differ only between Revit and Autodesk add-ins aren't counted, as you can't change them anyway. They're under **Revit and Autodesk only**.
 
 The copy loaded in this session is marked. DLLs are read from their headers, nothing gets loaded. Language resources (`en-US` folders, `*.resources.dll`) are skipped. The report button saves a markdown report to `%TEMP%\RevitDevKit\Reports`.

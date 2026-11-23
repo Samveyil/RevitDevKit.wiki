@@ -14,11 +14,11 @@ Need a library Revit doesn't load? Reference it at the top:
 
 ## Toolbar
 
-- **Запустить** (Run), F5: compile and run.
+- **Run**, F5: compile and run.
 - The bug button, Ctrl+F5: run under the debugger, see [Debugging](#debugging).
 - New, open, save, save as.
-- **Примеры** (Samples): a few ready-made scripts to start from.
-- **Автотранзакция** (auto transaction): wraps the run in a transaction, for scripts that change the model and don't open one themselves.
+- **Examples**: a few ready-made scripts to start from.
+- **Auto-transaction**: wraps the run in a transaction, for scripts that change the model and don't open one themselves.
 - The AI button: see [AI chat](AI-Chat).
 
 If the script doesn't compile, the errors go to the console and the caret jumps to the first one.
@@ -50,11 +50,11 @@ Tx("Mark walls", () =>
 });
 ```
 
-In `Compare` output, `-нет-` (none) means the element has no such parameter, `-` means no value, and `-пусто-` (empty) is an empty string.
+In `Compare` output, `-none-` means the element has no such parameter, `-` means no value, and `-empty-` is an empty string.
 
 ## Revit warnings
 
-Warnings and errors Revit raises when the script's transaction commits show up in the console, orange and red, with the transaction name and element Ids. Repeats of the same failure are grouped. Revit still shows its dialog as usual; tick **Тихий режим** (quiet mode) in the console header and warnings only go to the console. Errors are still shown by Revit. This works the same for DLL commands and Repeat Last.
+Warnings and errors Revit raises when the script's transaction commits show up in the console, orange and red, with the transaction name and element Ids. Repeats of the same failure are grouped. Revit still shows its dialog as usual; tick **Quiet mode** in the console header and warnings only go to the console. Errors are still shown by Revit. This works the same for DLL commands and Repeat Last.
 
 ## IntelliSense
 

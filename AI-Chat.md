@@ -8,14 +8,14 @@ Ask ChatGPT for a Revit script and you usually get a full `IExternalCommand` wit
 2. Paste into a new chat and describe what you need, in any language.
 3. Paste the answer into the editor and press F5.
 
-Something went wrong? Open the button's menu and choose **Скрипт и ошибки** (script and errors). It copies the same instructions plus the current tab's code and the errors of its last run. Paste it into the chat and ask to fix it.
+Something went wrong? Open the button's menu and choose **Script and errors**. It copies the same instructions plus the current tab's code and the errors of its last run. Paste it into the chat and ask to fix it.
 
 The button remembers your last choice, so next time one click is enough. Hover the button to see which one it will copy.
 
 ## What the instructions contain
 
 - The script format: a fragment, not an `IExternalCommand`.
-- How transactions work with the current **Автотранзакция** setting.
+- How transactions work with the current **Auto-transaction** setting.
 - Every member of the script base with its description.
 - The `using`s scripts get.
 - The methods of BIMPlugins.ExtStorage.
@@ -27,4 +27,4 @@ The text is generated from the add-in itself, so it always matches your DevKit v
 
 Standard (~3k tokens) lists BIMPlugins.ExtStorage methods by name, with full signatures only for the common ones. That's enough for most scripts and fits free plans fine.
 
-Tick **Подробная** (detailed) in the menu to include every ExtStorage method with its signature and description. It's about three times longer. Useful when the AI keeps guessing parameters wrong. While it's on, a dot shows on the button.
+Tick **Detailed** in the menu to include every ExtStorage method with its signature and description. It's about three times longer. Useful when the AI keeps guessing parameters wrong. While it's on, a dot shows on the button.

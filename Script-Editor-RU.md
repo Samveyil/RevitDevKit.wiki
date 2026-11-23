@@ -1,6 +1,6 @@
 [English](Script-Editor) · **Русский**
 
-![Script Editor](https://github.com/Samveyil/RevitDevKit/raw/master/assets/script-editor.png)
+![Script Editor](https://github.com/Samveyil/RevitDevKit/raw/master/assets/ru/script-editor.png)
 
 Пишете код, жмёте F5, и он выполняется в текущем документе. Хватит и пары строк: DevKit сам обернёт их в класс и подключит обычные `using` для System, LINQ, Revit API и [BIMPlugins.ExtStorage](https://github.com/Samveyil/BIMPlugins.ExtStorage). Поэтому расширения вроде `ToElement()` или `ToPoint(LocationType.StartPoint)` работают сразу.
 

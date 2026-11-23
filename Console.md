@@ -9,9 +9,10 @@ The console is a Revit pane of its own, and the same console sits at the bottom 
 ## Header
 
 - Clear (Ctrl+L), copy, and clear what was drawn on the views.
-- **Чистить консоль** (clear console): clear before every run.
-- **Чистить виды** (clear views): remove what `Show` and `Debug.WriteLine` drew before every run. See [Drawing geometry](Drawing-Geometry).
-- **Тихий режим** (quiet mode): Revit warnings go to the console only, without dialogs. Errors are still shown by Revit.
-- **Автопрокрутка** (auto scroll), **Время** (timestamps) and **Стек вызовов** (call stacks, plus other debug lines) set how output is shown. In Script Editor they sit in the **Вид** (view) menu to save space.
+- **Clear console**: clear before every run.
+- **Clear views**: remove what `Show` and `Debug.WriteLine` drew before every run. See [Drawing geometry](Drawing-Geometry).
+- **Quiet mode**: Revit warnings go to the console only, without dialogs. Errors are still shown by Revit.
+- The bell, in the pane only: when a run from Add-in Explorer or Repeat Last opens the pane. **On errors** (the default), **On any output**, **Always** or **Never**.
+- **Auto-scroll**, **Time** and **Call stacks** (call stacks, plus other debug lines) set how output is shown. In Script Editor they sit in the **View** menu to save space.
 
-These settings apply to runs from both Script Editor and Add-in Explorer, and they're shared: change one in the editor and the pane follows.
+These settings apply to runs from both Script Editor and Add-in Explorer, and they're shared: change one in the editor and the pane follows. They're kept after Revit restarts, in `%AppData%\RevitDevKit\settings.json`, together with **Auto-transaction** and **Detailed** in the AI menu.
