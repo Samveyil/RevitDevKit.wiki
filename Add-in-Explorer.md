@@ -1,6 +1,6 @@
 **English** · [Русский](Add-in-Explorer-RU)
 
-Everything about the add-ins themselves, in five tabs.
+Five tabs about installed add-ins and their DLLs.
 
 - [Commands](#commands): run commands from your DLL without restarting Revit
 - [Applications](#applications): refresh your add-in's ribbon buttons after a rebuild
@@ -16,7 +16,7 @@ Add your built DLL and its `IExternalCommand`s appear, grouped by namespace. Dou
 
 The DLL file isn't locked, so you can rebuild while Revit is open. Each run takes the command from the DLL on disk, so after a build just run it again. Refresh the list (Ctrl+R) only when you add new commands. A right click on a DLL refreshes or removes it.
 
-The window closes when a command runs. To run it again after changes, don't reopen Add-in Explorer: rebuild and press **Repeat Last** on the ribbon. Give it a hotkey in Revit and the loop becomes build, key, check.
+The window closes when a command runs. To run it again after changes, don't reopen Add-in Explorer: rebuild and press **Repeat Last** on the ribbon. With a hotkey in Revit it's just: build, press the key, check.
 
 ### Debugging a command
 
@@ -58,7 +58,7 @@ The report button saves the list as a markdown table to `%TEMP%\RevitDevKit\Repo
 
 <img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-dependencies.png" width="580" alt="Dependencies tab" />
 
-All add-ins share one Revit process, and a DLL two of them ship in different versions can break one of them. This tab finds those DLLs and tells you which ones actually matter.
+All add-ins share one Revit process, and a DLL two of them ship in different versions can break one of them. This tab finds them and shows which ones can cause trouble.
 
 - **Red**: an add-in gets an older version than it was built against and may fail. This happens with unsigned DLLs, where the first copy loaded wins, and with DLLs that `Revit.exe.config` redirects down to Revit's version. Unsigned DLLs in different versions are always listed, orange while nobody gets an older one: which copy loads first depends on load order, and that can change.
 - **Orange**: an add-in gets a newer version, another file of the same version, or a newer version Revit redirects it to. One copy is shared, usually harmless.

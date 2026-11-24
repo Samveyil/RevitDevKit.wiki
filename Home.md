@@ -12,7 +12,7 @@ After installing you get a DevKit panel on the **Add-Ins** tab with a pulldown b
 | Repeat Last: Debug | runs the last DLL command again under Visual Studio |
 | Console | shows or hides the [console](Console) pane |
 
-Give Repeat Last a keyboard shortcut in Revit (File › Options › User Interface › Keyboard Shortcuts). Build, press the key, see the result: that loop is the main reason DevKit exists.
+Give Repeat Last a keyboard shortcut in Revit (File › Options › User Interface › Keyboard Shortcuts). DevKit was made for exactly this: build, press the key, check.
 
 ## Pages
 

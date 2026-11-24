@@ -6,7 +6,7 @@ Write code, press F5, and it runs in the current document. A few lines are enoug
 
 If the file declares a class, it's compiled as is. That's handy for trying a regular `IExternalCommand` or a class with `Main(Document doc, UIApplication uiapp)`.
 
-Need a library Revit doesn't load? Reference it at the top:
+To use a library Revit doesn't load, reference it at the top:
 
 ```csharp
 #r "D:\Libs\MyHelpers.dll"
@@ -87,7 +87,7 @@ The vertical scroll always stops on a whole line.
 
 The bug button attaches an open Visual Studio to Revit, as Debug › Attach to Process would. If several are open, DevKit picks the one whose solution folder contains the script. The run stops on the script's first line, or at the start of `Execute`, `Main` or `Run` for a class. Then step with F10 and F11 and set breakpoints right in the script.
 
-No Visual Studio open? Nothing runs, and DevKit asks you to open one first. Rider or VS Code work too: attach them to Revit yourself, then press the bug button.
+If no Visual Studio is open, nothing runs and DevKit asks you to open one. Rider or VS Code work too: attach them to Revit yourself, then press the bug button.
 
 The debugger shows the script file itself if the tab is saved, otherwise a copy in `%TEMP%\RevitDevKit\Debug`.
 

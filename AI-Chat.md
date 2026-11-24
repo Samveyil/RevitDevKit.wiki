@@ -1,6 +1,6 @@
 **English** · [Русский](AI-Chat-RU)
 
-Ask ChatGPT for a Revit script and you usually get a full `IExternalCommand` with a class, `Execute`, a manual transaction and a `TaskDialog`. Script Editor doesn't need any of that. The AI button fixes this: it copies instructions that tell the chat how Script Editor scripts are written.
+Ask ChatGPT for a Revit script and you usually get a full `IExternalCommand` with a class, `Execute`, a manual transaction and a `TaskDialog`. Script Editor needs none of that, so the AI button copies instructions that tell the chat how Script Editor scripts are written.
 
 ## How to use it
 
@@ -8,7 +8,7 @@ Ask ChatGPT for a Revit script and you usually get a full `IExternalCommand` wit
 2. Paste into a new chat and describe what you need, in any language.
 3. Paste the answer into the editor and press F5.
 
-Something went wrong? Open the button's menu and choose **Script and errors**. It copies the same instructions plus the current tab's code and the errors of its last run. Paste it into the chat and ask to fix it.
+If the script doesn't work, open the button's menu and choose **Script and errors**. It copies the same instructions plus the current tab's code and the errors of its last run. Paste it into the chat and ask to fix it.
 
 The button remembers your last choice, so next time one click is enough. Hover the button to see which one it will copy.
 
@@ -25,6 +25,6 @@ The text is generated from the add-in itself, so it always matches your DevKit v
 
 ## Standard or detailed
 
-Standard (~3k tokens) lists BIMPlugins.ExtStorage methods by name, with full signatures only for the common ones. That's enough for most scripts and fits free plans fine.
+Standard (~3k tokens) lists BIMPlugins.ExtStorage methods by name, with full signatures only for the common ones. That's enough for most scripts, even on free plans.
 
 Tick **Detailed** in the menu to include every ExtStorage method with its signature and description. It's about three times longer. Useful when the AI keeps guessing parameters wrong. While it's on, a dot shows on the button.

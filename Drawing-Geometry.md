@@ -2,7 +2,7 @@
 
 ![Show draws a solid, a box, a line and a point over a wall](https://github.com/Samveyil/RevitDevKit/raw/master/assets/show-geometry.png)
 
-Checking geometry by eye beats reading coordinates. DevKit draws it over the model using Revit's temporary graphics: nothing goes into the document and there's nothing to undo.
+It's easier to check geometry on the view than by reading coordinates. DevKit draws it over the model using Revit's temporary graphics: nothing goes into the document and there's nothing to undo.
 
 It can draw a point, a curve or an edge, a face, a solid, a mesh, a bounding box, an element, its location, or a list of any of these. Faces are see-through with outlined edges, a point is a small cross.
 
