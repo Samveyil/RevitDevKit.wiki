@@ -14,7 +14,7 @@ Five tabs about installed add-ins and their DLLs.
 
 Add your built DLL and its `IExternalCommand`s appear, grouped by namespace. Double-click or press F5 to run one.
 
-The DLL file isn't locked, so you can rebuild while Revit is open. Each run takes the command from the DLL on disk, so after a build just run it again. Refresh the list (Ctrl+R) only when you add new commands. A right click on a DLL refreshes or removes it.
+The DLL file isn't locked, so you can rebuild while Revit is open. Each run takes the command from the DLL on disk, so after a build just run it again. Refresh the list (Ctrl+R) only when you add new commands. Select a DLL, or right-click it, to refresh it, show it in Explorer or remove it from the list.
 
 The window closes when a command runs. To run it again after changes, don't reopen Add-in Explorer: rebuild and press **Repeat Last** on the ribbon. With a hotkey in Revit it's just: build, press the key, check.
 

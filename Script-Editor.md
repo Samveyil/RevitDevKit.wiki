@@ -17,6 +17,7 @@ To use a library Revit doesn't load, reference it at the top:
 - **Run**, F5: compile and run.
 - The bug button, Ctrl+F5: run under the debugger, see [Debugging](#debugging).
 - New, open, save, save as.
+- Undo and redo.
 - **Examples**: a few ready-made scripts to start from.
 - **Auto-transaction**: wraps the run in a transaction, for scripts that change the model and don't open one themselves.
 - The AI button: see [AI chat](AI-Chat).
@@ -30,7 +31,7 @@ If the script doesn't compile, the errors go to the console and the caret jumps 
 | `Doc`, `UIDoc`, `UIApp`, `App`, `ActiveView` | document, application, active view |
 | `Print()`, `Ok()`, `Warn()`, `Fail()` | console output: plain, green, orange, red |
 | `Table(items, x => ...)` | a list as a table |
-| `Tx("Name", () => ...)` | a transaction |
+| `Tx("Name", () => ...)`, `Tx(doc, "Name", () => ...)` | a transaction in the active document or in another one; returns what the code returns |
 | `All<T>()`, `Instances(category)`, `Types(category)` | elements by class or category, optionally only those in a view |
 | `Selection`, `S0`, `S1`, `S(i)` | selected elements |
 | `Dump(element)` | every parameter of an element |
@@ -50,6 +51,8 @@ Tx("Mark walls", () =>
 });
 ```
 
+A document other than the active one, such as one opened with `OpenDocumentFile`, goes first: `Tx(doc, "Name", () => ...)`. Auto-transaction covers only the active document, so this is needed even with it on. Linked documents are read-only.
+
 In `Compare` output, `-none-` means the element has no such parameter, `-` means no value, and `-empty-` is an empty string.
 
 ## Revit warnings
@@ -63,6 +66,7 @@ Warnings and errors Revit raises when the script's transaction commits show up i
 - After `,` only the overload hint stays. The list opens after the space that follows, with what fits the argument on top: `Show(wall, ` offers `Orange`, `Green` and the other colours first.
 - After `<` of a generic method only fitting types are left: `All<` offers element classes, `walls.OfType<` puts subclasses of the collection's type first.
 - Brackets and quotes close themselves, Enter between `{}` opens a block.
+- Enter on a line that holds only indentation leaves that line empty.
 
 Alt with a mouse selection, or Shift+Alt with arrows, puts a caret on several lines like in Visual Studio. Indentation is coloured by level, and indentation that isn't a multiple of four spaces is red, so stray spaces stand out.
 
@@ -78,6 +82,7 @@ The vertical scroll always stops on a whole line.
 | Ctrl+Space | completion list (also opens by itself) |
 | Ctrl+Shift+Space | method overloads (also open by themselves after `(` and `,`) |
 | Alt + mouse, Shift+Alt + arrows | carets on several lines |
+| Ctrl+Z, Ctrl+Y (or Ctrl+Shift+Z) | undo, redo |
 | Ctrl+D | duplicate line |
 | Ctrl+/ | comment or uncomment lines; part of a line is wrapped in `/* */` |
 | Ctrl+K, Ctrl+C / Ctrl+K, Ctrl+U | comment / uncomment, Visual Studio style |
@@ -93,6 +98,6 @@ The debugger shows the script file itself if the tab is saved, otherwise a copy 
 
 ## Files
 
-Scripts are saved to `%AppData%\RevitDevKit\Scripts` unless you choose another folder. Right-click a tab to close it, save it under another name, or show the file in Explorer.
+Scripts are saved to `%AppData%\RevitDevKit\Scripts` unless you choose another folder. Right-click a tab to close it, save it under another name, or show the file in Explorer. A `*` after the name means unsaved changes; it goes away if you undo them all.
 
 Repeat Last on the ribbon replays the script as it was last compiled. Edits take effect after F5 in the editor.
