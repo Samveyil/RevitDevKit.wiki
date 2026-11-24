@@ -14,10 +14,6 @@ After installing you get a DevKit panel on the **Add-Ins** tab with a pulldown b
 
 Give Repeat Last a keyboard shortcut in Revit (File › Options › User Interface › Keyboard Shortcuts). Build, press the key, see the result: that loop is the main reason DevKit exists.
 
-## Language
-
-Set `"language"` in `%AppData%\RevitDevKit\settings.json` to `"en"` or `"ru"` and restart Revit. The default, `"auto"`, follows Revit. Ribbon buttons and Add-in Explorer tabs keep their English names.
-
 ## Pages
 
 - [Script Editor](Script-Editor): writing and running scripts, helpers, hotkeys, IntelliSense, debugging
