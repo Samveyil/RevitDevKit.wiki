@@ -18,9 +18,11 @@ To use a library Revit doesn't load, reference it at the top:
 - The bug button, Ctrl+F5: run under the debugger, see [Debugging](#debugging).
 - New, open, save, save as.
 - Undo and redo.
+- Format the code, Ctrl+K, Ctrl+D.
 - **Examples**: a few ready-made scripts to start from.
 - **Auto-transaction**: wraps the run in a transaction, for scripts that change the model and don't open one themselves.
 - The AI button: see [AI chat](AI-Chat).
+- The cog: [settings](Home#settings).
 
 If the script doesn't compile, the errors go to the console and the caret jumps to the first one.
 
@@ -30,7 +32,10 @@ If the script doesn't compile, the errors go to the console and the caret jumps 
 |---|---|
 | `Doc`, `UIDoc`, `UIApp`, `App`, `ActiveView` | document, application, active view |
 | `Print()`, `Ok()`, `Warn()`, `Fail()` | console output: plain, green, orange, red |
-| `Table(items, x => ...)` | a list as a table |
+| `Table(items, x => ...)`, `Table(items, ("Name", x => ...))` | a list as a table, with column headers if you name them |
+| `ExportCsv(items, path, x => ...)` | the same table as a CSV file for Excel |
+| `Pick`, `Ask`, `Confirm`, `Choose` | ask the user, see [Questions](#questions) |
+| `Progress("Text", items, x => ...)`, `CheckCancel()` | a progress bar with Cancel, see [Progress](#progress) |
 | `Tx("Name", () => ...)`, `Tx(doc, "Name", () => ...)` | a transaction in the active document or in another one; returns what the code returns |
 | `All<T>()`, `Instances(category)`, `Types(category)` | elements by class or category, optionally only those in a view |
 | `Selection`, `S0`, `S1`, `S(i)` | selected elements |
@@ -55,12 +60,52 @@ A document other than the active one, such as one opened with `OpenDocumentFile`
 
 In `Compare` output, `-none-` means the element has no such parameter, `-` means no value, and `-empty-` is an empty string.
 
+## Questions
+
+| | |
+|---|---|
+| `Pick<Wall>()`, `Pick(BuiltInCategory.OST_Doors)`, `Pick<Wall>("Prompt", w => w.Width > 1)` | one element; only fitting ones can be clicked |
+| `PickMany<Wall>()` | several elements, until Finish; suitable elements already selected are included |
+| `PickPoint()` | a point |
+| `Ask("Prompt")`, `Ask<double>("Width, mm", 200)` | text, a number or another value |
+| `Confirm("Delete?")` | `true` for Yes, `false` for No |
+| `Choose("Level", All<Level>(), l => l.Name)`, `ChooseMany(...)` | one or several items of a list |
+
+```csharp
+var level = Choose("Level", All<Level>(), l => l.Name);
+var offset = Ask<double>("Offset, mm", 100);
+```
+
+![Choose and Ask windows](https://github.com/Samveyil/RevitDevKit/raw/master/assets/questions.png)
+
+Esc or Cancel stops the script without an error, and its open transaction is rolled back.
+
+## Progress
+
+```csharp
+Progress("Checking walls", All<Wall>(), wall =>
+{
+    // ...
+});
+```
+
+Script Editor's status bar shows the count and the time, and the console fills while the script runs. Cancel or Esc stops the script before the next item. `return` inside goes on to the next item.
+
+- `Progress("Text", count, i => ...)` runs by index.
+- `Progress(views, v => v.Name, v => ...)` names the item being worked on.
+- `Progress(done, total, "Text")` and `Progress("Text")` only update the bar.
+- `CheckCancel()` is for long loops without `Progress`.
+
+Runs from Repeat Last have no bar.
+
 ## Revit warnings
 
 Warnings and errors Revit raises when the script's transaction commits show up in the console, orange and red, with the transaction name and element Ids. Repeats of the same failure are grouped. Revit still shows its dialog as usual; tick **Quiet mode** in the console header and warnings only go to the console. Errors are still shown by Revit. This works the same for DLL commands and Repeat Last.
 
 ## IntelliSense
 
+- Errors are underlined in red and warnings in green while you type. Hover to read them.
+- Hover a name to see its type and description. F12 or Ctrl+click goes to its declaration in the script.
 - After a dot you get the type's members.
 - After `(` you get the method's overloads with parameter docs from the Revit API. Up and Down switch between them.
 - After `,` only the overload hint stays. The list opens after the space that follows, with what fits the argument on top: `Show(wall, ` offers `Orange`, `Green` and the other colours first.
@@ -86,6 +131,9 @@ The vertical scroll always stops on a whole line.
 | Ctrl+D | duplicate line |
 | Ctrl+/ | comment or uncomment lines; part of a line is wrapped in `/* */` |
 | Ctrl+K, Ctrl+C / Ctrl+K, Ctrl+U | comment / uncomment, Visual Studio style |
+| Ctrl+K, Ctrl+D / Ctrl+K, Ctrl+F | format the document / the selected lines |
+| F12, Ctrl+click | go to declaration |
+| Esc | cancel a running script |
 | Ctrl+L | clear the console |
 
 ## Debugging
@@ -98,6 +146,6 @@ The debugger shows the script file itself if the tab is saved, otherwise a copy 
 
 ## Files
 
-Scripts are saved to `%AppData%\RevitDevKit\Scripts` unless you choose another folder. Right-click a tab to close it, save it under another name, or show the file in Explorer. A `*` after the name means unsaved changes; it goes away if you undo them all.
+Scripts are saved to `%AppData%\RevitDevKit\Scripts`, or to the **Scripts folder** from the [settings](Home#settings). Until Revit closes, the editor remembers the folder you saved to last. Right-click a tab to close it, save it under another name, or show the file in Explorer. A `*` after the name means unsaved changes; it goes away if you undo them all.
 
 Repeat Last on the ribbon replays the script as it was last compiled. Edits take effect after F5 in the editor.

@@ -19,7 +19,7 @@ The button remembers your last choice, so next time one click is enough. Hover t
 - Every member of the script base with its description.
 - The `using`s scripts get.
 - The methods of BIMPlugins.ExtStorage.
-- The mistakes AI makes most often: unit conversion, `ElementId` values in Revit 2024, C# features .NET Framework 4.8 doesn't have, and so on.
+- The mistakes AI makes most often: unit conversion, `ElementId` values, C# features your Revit version doesn't have, and so on.
 
 The text is generated from the add-in itself, so it always matches your DevKit version, Revit version and settings. It's in English because that takes fewer tokens, and the chat is asked to reply in your language.
 

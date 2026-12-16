@@ -16,6 +16,8 @@ Add your built DLL and its `IExternalCommand`s appear, grouped by namespace. Dou
 
 The DLL file isn't locked, so you can rebuild while Revit is open. Each run takes the command from the DLL on disk, so after a build just run it again. Refresh the list (Ctrl+R) only when you add new commands. Select a DLL, or right-click it, to refresh it, show it in Explorer or remove it from the list.
 
+DLLs your command needs are also taken from its folder, so there's nothing to copy. If you rebuild such a library and Revit can't reload it, the console tells you to restart Revit.
+
 The window closes when a command runs. To run it again after changes, don't reopen Add-in Explorer: rebuild and press **Repeat Last** on the ribbon. With a hotkey in Revit it's just: build, press the key, check.
 
 ### Debugging a command
@@ -38,7 +40,7 @@ The DLL can have another name than the installed one, say `Dbg_MyAddin.dll` next
 
 <img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-startup.png" width="580" alt="Startup tab" />
 
-All `.addin` files of the running Revit version: yours from `%AppData%\Autodesk\Revit\Addins\<year>` and the all-users ones from `%ProgramData%\Autodesk\Revit\Addins\<year>`.
+All `.addin` files of the running Revit version: yours from `%AppData%\Autodesk\Revit\Addins\<year>` and the ones installed for all users.
 
 Untick an add-in and its `X.addin` is renamed to `X.addin.disable`, so Revit skips it next time. Tick it to rename it back. Changes apply on the next Revit start.
 
@@ -48,7 +50,7 @@ Each row shows what's in the file and which DLL it points to. Problems are in re
 
 <img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/dll-runner-assemblies.png" width="580" alt="Assemblies tab" />
 
-Every assembly loaded into Revit, with its number and path. The number is its place in the `AppDomain`, roughly the load order. The right column says whose it is: an add-in's (by folder), Revit's, .NET, GAC or DevKit's. Scripts and DLL commands DevKit loaded from bytes are marked **in memory**.
+Every assembly loaded into Revit, with its number and path. The number is its place in the `AppDomain`, roughly the load order. The right column says whose it is: an add-in's (by folder), Revit's, .NET, GAC or RevitDevKit's. Scripts and DLL commands DevKit loaded from bytes are marked **in memory**. Where Revit allows it, old scripts and rebuilt DLLs are unloaded, except DLLs with WPF windows.
 
 Assemblies loaded more than once under the same name are orange, and the tooltip lists every copy. **Hide system** leaves only add-ins and their DLLs. F5 reloads the list.
 
@@ -64,5 +66,14 @@ All add-ins share one Revit process, and a DLL two of them ship in different ver
 - **Orange**: an add-in gets a newer version, another file of the same version, or a newer version Revit redirects it to. One copy is shared, usually harmless.
 - Untick **Conflicts only** to also see signed DLLs in different versions. .NET loads those side by side, so they don't clash.
 - DLLs that differ only between Revit and Autodesk add-ins aren't counted, as you can't change them anyway. They're under **Revit and Autodesk only**.
+
+When Revit runs on modern .NET instead of .NET Framework, the rules are stricter, and the tab follows them: one context holds one version of a DLL, signed or not, and .NET's own libraries always win. If your Revit supports add-in contexts, an add-in can load its own copies and stay out of conflicts:
+
+```xml
+<ManifestSettings>
+  <UseRevitContext>False</UseRevitContext>
+  <ContextName>MyAddin</ContextName>
+</ManifestSettings>
+```
 
 The copy loaded in this session is marked. DLLs are read from their headers, nothing gets loaded. Language resources (`en-US` folders, `*.resources.dll`) are skipped. The report button saves a markdown report to `%TEMP%\RevitDevKit\Reports`.
