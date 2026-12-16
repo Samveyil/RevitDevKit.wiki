@@ -91,6 +91,8 @@ Progress("Checking walls", All<Wall>(), wall =>
 
 Script Editor's status bar shows the count and the time, and the console fills while the script runs. Cancel or Esc stops the script before the next item. `return` inside goes on to the next item.
 
+![A script checks sheets, the status bar shows its progress](https://github.com/Samveyil/RevitDevKit/raw/master/assets/progress.gif)
+
 - `Progress("Text", count, i => ...)` runs by index.
 - `Progress(views, v => v.Name, v => ...)` names the item being worked on.
 - `Progress(done, total, "Text")` and `Progress("Text")` only update the bar.
