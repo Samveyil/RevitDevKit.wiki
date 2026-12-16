@@ -102,7 +102,7 @@ Runs from Repeat Last have no bar.
 
 ## Revit warnings
 
-Warnings and errors Revit raises when the script's transaction commits show up in the console, orange and red, with the transaction name and element Ids. Repeats of the same failure are grouped. Revit still shows its dialog as usual; tick **Quiet mode** in the console header and warnings only go to the console. Errors are still shown by Revit. This works the same for DLL commands and Repeat Last.
+Warnings and errors Revit raises when the script's transaction commits show up in the console, orange and red, with the transaction name and element Ids. Click an element there to select it in Revit. Repeats of the same failure are grouped. Revit still shows its dialog as usual; tick **Quiet mode** in the console header and warnings only go to the console. Errors are still shown by Revit. This works the same for DLL commands and Repeat Last.
 
 ## IntelliSense
 
@@ -148,6 +148,6 @@ The debugger shows the script file itself if the tab is saved, otherwise a copy 
 
 ## Files
 
-Scripts are saved to `%AppData%\RevitDevKit\Scripts`, or to the **Scripts folder** from the [settings](Home#settings). Until Revit closes, the editor remembers the folder you saved to last. Right-click a tab to close it, save it under another name, or show the file in Explorer. A `*` after the name means unsaved changes; it goes away if you undo them all.
+Scripts are saved to `%AppData%\RevitDevKit\Scripts`, or to the **Scripts folder** from the [settings](Home#settings). Until Revit closes, the editor remembers the folder you saved to last. Right-click a tab to close it, save it under another name, or show the file in Explorer. A `*` after the name means unsaved changes; it goes away if you undo them all. Closing the tab, the editor or Revit offers to save them.
 
 Repeat Last on the ribbon replays the script as it was last compiled. Edits take effect after F5 in the editor.
