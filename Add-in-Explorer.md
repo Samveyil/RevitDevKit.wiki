@@ -32,6 +32,8 @@ See how your add-in's ribbon looks after changes, without restarting Revit.
 
 Install the add-in as usual through its `.addin`, then add the DLL from your build folder here. After a rebuild press **Refresh**: button texts, tooltips, icons and `ShowText` update. New buttons and panels appear, removed ones disappear, and a button that became a pulldown is swapped in place. Panels your add-in builds itself through AdWindows, on the Modify tab for instance, are updated in place too.
 
+<img src="https://github.com/Samveyil/RevitDevKit/raw/master/assets/applications.gif" width="720" alt="Refreshing the ribbon: a new button, then a changed icon and a pulldown" />
+
 Old buttons keep running the version Revit loaded at startup, new ones run the fresh build. After a restart the ribbon is again what the `.addin` creates, and **Restore as it was** brings it back without a restart.
 
 The DLL can have another name than the installed one, say `Dbg_MyAddin.dll` next to `MyAddin.dll`. Each loads its own XAML. Libraries that didn't change, MaterialDesign for example, are loaded once and shared, so styles work in both.
